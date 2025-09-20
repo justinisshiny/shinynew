@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiny.New Landing Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Shiny.New Landing Page</h1>
+                    <p class="nav-subtitle">Paste your current website URL → tool outputs a cleaner, more modern, "shiny" version of your landing page with suggested copy.</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link">Home</a></li>
+                    <li><a href="#" class="nav-link" onclick="openModal('featuresModal')">Features</a></li>
+                    <li><a href="#" class="nav-link" onclick="openModal('pricingModal')">Pricing</a></li>
+                    <li><a href="#" class="nav-link" onclick="openModal('supportModal')">Support</a></li>
+                </ul>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn">
+                        <span class="profile-icon">👤</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main">
+            <section class="input-section">
+                <div class="input-container">
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        placeholder="Enter website URL (e.g., https://example.com)"
+                        class="url-input"
+                    >
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <span class="btn-text">Analyze Page</span>
+                        <span class="btn-loading">Analyzing...</span>
+                    </button>
+                </div>
+                <div class="validation-message" id="validationMessage"></div>
+            </section>
+
+            <section class="progress-section" id="progressSection">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="step" data-step="validation">URL Validation</div>
+                        <div class="step" data-step="fetching">Fetching Content</div>
+                        <div class="step" data-step="structural">Structural Analysis</div>
+                        <div class="step" data-step="content">Content Extraction</div>
+                        <div class="step" data-step="visual">Visual Analysis</div>
+                        <div class="step" data-step="accessibility">Accessibility Audit</div>
+                        <div class="step" data-step="semantic">AI Semantic Analysis</div>
+                        <div class="step" data-step="complete">Report Generation</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection">
+                <div class="report-container" id="reportContainer">
+                    <!-- Analysis results will be populated here -->
+                </div>
+            </section>
+        </main>
+        
+        <!-- Auth Panel -->
+        <div class="auth-overlay" id="authOverlay">
+            <div class="auth-panel" id="authPanel">
+                <div class="auth-header">
+                    <h3>Sign In</h3>
+                    <button class="auth-close" id="authClose">✕</button>
+                </div>
+                <div class="auth-content">
+                    <div class="auth-step" id="emailStep">
+                        <p class="auth-description">Enter your email to receive a magic link</p>
+                        <form class="auth-form" id="emailForm">
+                            <input 
+                                type="email" 
+                                id="emailInput" 
+                                placeholder="Enter your email address"
+                                class="auth-input"
+                                required
+                            >
+                            <button type="submit" class="auth-btn" id="sendLinkBtn">
+                                <span class="btn-text">Send Magic Link</span>
+                                <span class="btn-loading">Sending...</span>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="auth-step" id="confirmStep" style="display: none;">
+                        <div class="auth-success">
+                            <div class="success-icon">📧</div>
+                            <h4>Check your email!</h4>
+                            <p>We've sent a magic link to <span id="sentEmail"></span></p>
+                            <p class="auth-note">Click the link in your email to sign in securely</p>
+                            <button class="auth-btn-secondary" id="resendBtn">Resend Link</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Modals -->
+        <div class="modal-overlay" id="featuresModal">
+            <div class="modal-panel">
+                <div class="modal-header">
+                    <h3>Features</h3>
+                    <button class="modal-close" onclick="closeModal('featuresModal')">✕</button>
+                </div>
+                <div class="modal-content">
+                    <div class="features-grid-modal">
+                        <div class="feature-item">
+                            <div class="feature-icon">🔍</div>
+                            <h4>Deep Analysis</h4>
+                            <p>Comprehensive website analysis including structure, content, visuals, accessibility, and performance metrics.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🤖</div>
+                            <h4>AI-Powered Insights</h4>
+                            <p>Advanced AI provides semantic analysis and actionable improvement suggestions tailored to your site.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">✨</div>
+                            <h4>Modern Page Generation</h4>
+                            <p>Automatically generate improved, modern landing pages with responsive design and optimized copy.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <h4>Data Visualization</h4>
+                            <p>Transform your data into beautiful, interactive charts and comprehensive KPI dashboards.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎨</div>
+                            <h4>Creative Tools</h4>
+                            <p>AI-powered content enhancement, mood boards, and daily creative micro-experiences.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <h4>Responsive & Accessible</h4>
+                            <p>All generated content is mobile-friendly and follows WCAG accessibility guidelines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="pricingModal">
+            <div class="modal-panel">
+                <div class="modal-header">
+                    <h3>Pricing</h3>
+                    <button class="modal-close" onclick="closeModal('pricingModal')">✕</button>
+                </div>
+                <div class="modal-content">
+                    <div class="pricing-grid">
+                        <div class="pricing-tier">
+                            <div class="tier-header">
+                                <h4>Free</h4>
+                                <div class="price">$0<span>/month</span></div>
+                            </div>
+                            <ul class="tier-features">
+                                <li>✅ 3 website analyses per month</li>
+                                <li>✅ Basic AI suggestions</li>
+                                <li>✅ Data chart generation</li>
+                                <li>✅ Shiny generator (5 uses/day)</li>
+                                <li>✅ Daily shiny drops</li>
+                                <li>❌ Advanced analytics</li>
+                                <li>❌ Custom branding</li>
+                                <li>❌ Priority support</li>
+                            </ul>
+                            <button class="tier-btn">Get Started Free</button>
+                        </div>
+                        <div class="pricing-tier popular">
+                            <div class="tier-badge">Most Popular</div>
+                            <div class="tier-header">
+                                <h4>Pro</h4>
+                                <div class="price">$29<span>/month</span></div>
+                            </div>
+                            <ul class="tier-features">
+                                <li>✅ Unlimited website analyses</li>
+                                <li>✅ Advanced AI insights</li>
+                                <li>✅ KPI dashboard builder</li>
+                                <li>✅ Mood board creator</li>
+                                <li>✅ Unlimited shiny generation</li>
+                                <li>✅ Export & download features</li>
+                                <li>✅ Custom branding</li>
+                                <li>✅ Email support</li>
+                            </ul>
+                            <button class="tier-btn">Upgrade to Pro</button>
+                        </div>
+                        <div class="pricing-tier">
+                            <div class="tier-header">
+                                <h4>Enterprise</h4>
+                                <div class="price">$99<span>/month</span></div>
+                            </div>
+                            <ul class="tier-features">
+                                <li>✅ Everything in Pro</li>
+                                <li>✅ API access</li>
+                                <li>✅ White-label options</li>
+                                <li>✅ Team collaboration</li>
+                                <li>✅ Custom integrations</li>
+                                <li>✅ Priority support</li>
+                                <li>✅ Phone support</li>
+                                <li>✅ SLA guarantee</li>
+                            </ul>
+                            <button class="tier-btn">Contact Sales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="supportModal">
+            <div class="modal-panel">
+                <div class="modal-header">
+                    <h3>Support</h3>
+                    <button class="modal-close" onclick="closeModal('supportModal')">✕</button>
+                </div>
+                <div class="modal-content">
+                    <div class="support-sections">
+                        <div class="support-section">
+                            <h4>📚 Documentation</h4>
+                            <p>Comprehensive guides and tutorials to help you make the most of Shiny.New tools.</p>
+                            <button class="support-btn">View Docs</button>
+                        </div>
+                        <div class="support-section">
+                            <h4>💬 Community</h4>
+                            <p>Join our community of creators and get help from fellow users and our team.</p>
+                            <button class="support-btn">Join Discord</button>
+                        </div>
+                        <div class="support-section">
+                            <h4>📧 Email Support</h4>
+                            <p>Get personalized help with any questions or issues you're experiencing.</p>
+                            <button class="support-btn">Contact Support</button>
+                        </div>
+                        <div class="support-section">
+                            <h4>🎥 Video Tutorials</h4>
+                            <p>Step-by-step video guides for all features and tools.</p>
+                            <button class="support-btn">Watch Tutorials</button>
+                        </div>
+                        <div class="support-section">
+                            <h4>🐛 Bug Reports</h4>
+                            <p>Found an issue? Report bugs and help us improve the platform.</p>
+                            <button class="support-btn">Report Bug</button>
+                        </div>
+                        <div class="support-section">
+                            <h4>💡 Feature Requests</h4>
+                            <p>Have an idea for a new feature? We'd love to hear from you!</p>
+                            <button class="support-btn">Request Feature</button>
+                        </div>
+                    </div>
+                    <div class="support-faq">
+                        <h4>Frequently Asked Questions</h4>
+                        <div class="faq-item">
+                            <div class="faq-question">How does the AI analysis work?</div>
+                            <div class="faq-answer">Our AI analyzes your website's structure, content, and design to provide actionable insights for improvement.</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">Can I export my generated content?</div>
+                            <div class="faq-answer">Yes! All generated content can be exported as HTML, CSS, and image files.</div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">Is there a mobile app?</div>
+                            <div class="faq-answer">Currently web-based only, but our tools are fully responsive and work great on mobile browsers.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Shiny Tools Panel -->
+        <div class="tools-panel" id="toolsPanel">
+            <div class="tools-header">
+                <div class="tools-title">
+                    <span class="tools-icon">✨</span>
+                    Other Shiny Tools
+                </div>
+                <div class="tools-controls">
+                    <button class="tools-minimize" id="toolsMinimize">−</button>
+                    <button class="tools-close" id="toolsClose">×</button>
+                </div>
+            </div>
+            
+            <div class="tools-nav">
+                <button class="tool-tab active" data-tool="data-chart">📊 Data-to-Chart</button>
+                <button class="tool-tab" data-tool="kpi-dashboard">📈 KPI Dashboard</button>
+                <button class="tool-tab" data-tool="shiny-generator">✨ Shiny Generator</button>
+                <button class="tool-tab" data-tool="mood-board">🎨 Mood Board Builder</button>
+                <button class="tool-tab" data-tool="shiny-drop">🎁 Shiny Drop</button>
+                <button class="tool-tab" data-tool="landing-analyzer">🔍 Landing Analyzer</button>
+            </div>
+            
+            <div class="tools-content">
+                <div class="tool-content active" id="data-chart-tool">
+                    <div class="tool-header">
+                        <div class="tool-title-section">
+                            <h3>Make Your Data Shiny! ✨</h3>
+                            <p>Paste CSV data or Google Sheet link → instantly get beautiful, interactive charts</p>
+                        </div>
+                        <button class="full-page-btn" onclick="openFullPage('data-chart')">📖 Full Page</button>
+                    </div>
+                    
+                    <div class="data-input-section">
+                        <div class="input-tabs">
+                            <button class="input-tab active" data-input="csv">📋 CSV Data</button>
+                            <button class="input-tab" data-input="sheets">📊 Google Sheets</button>
+                        </div>
+                        
+                        <div class="input-content active" id="csv-input">
+                            <textarea 
+                                id="csvData" 
+                                placeholder="Paste your CSV data here...&#10;Example:&#10;Month,Sales,Profit&#10;Jan,1000,200&#10;Feb,1200,300&#10;Mar,1500,400"
+                                class="data-textarea"
+                            ></textarea>
+                        </div>
+                        
+                        <div class="input-content" id="sheets-input">
+                            <input 
+                                type="url" 
+                                id="sheetsUrl" 
+                                placeholder="Paste Google Sheets share link..."
+                                class="sheets-input"
+                            >
+                            <p class="input-help">Make sure your Google Sheet is publicly viewable</p>
+                        </div>
+                        
+                        <div class="chart-controls">
+                            <select id="chartType" class="chart-select">
+                                <option value="auto">🤖 Auto-detect Best Chart</option>
+                                <option value="line">📈 Line Chart</option>
+                                <option value="bar">📊 Bar Chart</option>
+                                <option value="pie">🥧 Pie Chart</option>
+                                <option value="area">📈 Area Chart</option>
+                                <option value="scatter">⚡ Scatter Plot</option>
+                            </select>
+                            <button id="generateChart" class="generate-chart-btn">
+                                <span class="btn-text">Generate Chart</span>
+                                <span class="btn-loading">Generating...</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-output" id="chartOutput">
+                        <!-- Charts will be rendered here -->
+                    </div>
+                </div>
+                
+                <div class="tool-content" id="kpi-dashboard-tool">
+                    <div class="tool-header">
+                        <div class="tool-title-section">
+                            <h3>KPI Dashboard Generator 📈</h3>
+                            <p>Connect to your data source → auto-builds a sleek dashboard with trending insights</p>
+                        </div>
+                        <button class="full-page-btn" onclick="openFullPage('kpi-dashboard')">📖 Full Page</button>
+                    </div>
+                    
+                    <div class="data-source-section">
+                        <div class="source-tabs">
+                            <button class="source-tab active" data-source="sample">🎯 Sample Data</button>
+                            <button class="source-tab" data-source="csv">📋 CSV Upload</button>
+                            <button class="source-tab" data-source="api">🔗 API Connection</button>
+                        </div>
+                        
+                        <div class="source-content active" id="sample-source">
+                            <div class="sample-data-grid">
+                                <div class="sample-card" data-sample="sales">
+                                    <div class="sample-icon">💰</div>
+                                    <h4>Sales Dashboard</h4>
+                                    <p>Revenue, conversions, trends</p>
+                                </div>
+                                <div class="sample-card" data-sample="marketing">
+                                    <div class="sample-icon">📱</div>
+                                    <h4>Marketing Analytics</h4>
+                                    <p>Campaigns, CTR, ROI metrics</p>
+                                </div>
+                                <div class="sample-card" data-sample="ecommerce">
+                                    <div class="sample-icon">🛒</div>
+                                    <h4>E-commerce KPIs</h4>
+                                    <p>Orders, AOV, customer metrics</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="source-content" id="csv-source">
+                            <div class="upload-area" id="csvUploadArea">
+                                <div class="upload-icon">📁</div>
+                                <p>Drop your CSV file here or click to browse</p>
+                                <input type="file" id="csvFileInput" accept=".csv" hidden>
+                                <button class="upload-btn" onclick="document.getElementById('csvFileInput').click()">
+                                    Choose File
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="source-content" id="api-source">
+                            <div class="api-config">
+                                <input type="url" id="apiUrl" placeholder="API Endpoint URL" class="api-input">
+                                <select id="apiMethod" class="api-select">
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                </select>
+                                <textarea 
+                                    id="apiHeaders" 
+                                    placeholder="Headers (JSON format)&#10;{&#10;  &quot;Authorization&quot;: &quot;Bearer token&quot;&#10;}"
+                                    class="api-headers"
+                                ></textarea>
+                                <button id="testConnection" class="test-connection-btn">Test Connection</button>
+                            </div>
+                        </div>
+                        
+                        <button id="generateDashboard" class="generate-dashboard-btn">
+                            <span class="btn-text">Generate Dashboard</span>
+                            <span class="btn-loading">Building Dashboard...</span>
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-output" id="dashboardOutput">
+                        <!-- Dashboard will be rendered here -->
+                    </div>
+                </div>
+                
+                <div class="tool-content" id="shiny-generator-tool">
+                    <div class="tool-header">
+                        <div class="tool-title-section">
+                            <h3>Shiny Generator ✨</h3>
+                            <p>Input anything → we'll shine it up with playful AI transformations</p>
+                        </div>
+                        <button class="full-page-btn" onclick="openFullPage('shiny-generator')">📖 Full Page</button>
+                    </div>
+                    
+                    <div class="generator-input-section">
+                        <div class="input-type-tabs">
+                            <button class="input-type-tab active" data-type="text">📝 Text</button>
+                            <button class="input-type-tab" data-type="image">🖼️ Image</button>
+                            <button class="input-type-tab" data-type="idea">💡 Idea</button>
+                        </div>
+                        
+                        <div class="generator-input-content active" id="text-input-content">
+                            <textarea 
+                                id="textToShine" 
+                                placeholder="Enter any text to make it shine...&#10;Examples:&#10;- A boring email&#10;- Product description&#10;- Social media caption"
+                                class="shine-textarea"
+                            ></textarea>
+                            <div class="shine-options">
+                                <select id="textShineStyle" class="shine-select">
+                                    <option value="professional">✨ Professional Polish</option>
+                                    <option value="creative">🎨 Creative Twist</option>
+                                    <option value="fun">🎉 Fun & Playful</option>
+                                    <option value="elegant">💎 Elegant & Refined</option>
+                                    <option value="bold">🔥 Bold & Attention-Grabbing</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="generator-input-content" id="image-input-content">
+                            <div class="image-upload-area" id="imageUploadArea">
+                                <div class="upload-icon">🖼️</div>
+                                <p>Drop an image here or click to upload</p>
+                                <input type="file" id="imageFileInput" accept="image/*" hidden>
+                                <button class="upload-btn" onclick="document.getElementById('imageFileInput').click()">
+                                    Choose Image
+                                </button>
+                            </div>
+                            <div class="shine-options">
+                                <select id="imageShineStyle" class="shine-select">
+                                    <option value="enhance">✨ AI Enhancement</option>
+                                    <option value="artistic">🎨 Artistic Style</option>
+                                    <option value="vintage">📷 Vintage Filter</option>
+                                    <option value="modern">🔮 Modern Glow</option>
+                                    <option value="fantasy">🌟 Fantasy Theme</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="generator-input-content" id="idea-input-content">
+                            <textarea 
+                                id="ideaToShine" 
+                                placeholder="Describe your idea, concept, or problem...&#10;Examples:&#10;- Business idea&#10;- Creative project&#10;- Problem to solve&#10;- Random thought"
+                                class="shine-textarea"
+                            ></textarea>
+                            <div class="shine-options">
+                                <select id="ideaShineStyle" class="shine-select">
+                                    <option value="expand">🚀 Expand & Develop</option>
+                                    <option value="innovate">💡 Add Innovation</option>
+                                    <option value="simplify">🎯 Simplify & Focus</option>
+                                    <option value="monetize">💰 Find Business Potential</option>
+                                    <option value="gamify">🎮 Make It Fun</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button id="generateShine" class="generate-shine-btn">
+                            <span class="btn-text">✨ Make It Shine!</span>
+                            <span class="btn-loading">Polishing...</span>
+                        </button>
+                    </div>
+                    
+                    <div class="shine-output" id="shineOutput">
+                        <!-- Shined content will be rendered here -->
+                    </div>
+                </div>
+                
+                <div class="tool-content" id="mood-board-tool">
+                    <div class="tool-header">
+                        <div class="tool-title-section">
+                            <h3>Mood Board Builder 🎨</h3>
+                            <p>Enter a vibe → get an instant "shiny" mood board with AI-curated visuals & colors</p>
+                        </div>
+                        <button class="full-page-btn" onclick="openFullPage('mood-board')">📖 Full Page</button>
+                    </div>
+                    
+                    <div class="mood-input-section">
+                        <div class="vibe-input-container">
+                            <input 
+                                type="text" 
+                                id="vibeInput" 
+                                placeholder="Describe your vibe... (e.g., 'cozy autumn coffee shop', 'futuristic neon cyberpunk', 'minimal zen garden')"
+                                class="vibe-input"
+                            >
+                            <div class="quick-vibes">
+                                <span class="quick-vibe-label">Quick vibes:</span>
+                                <button class="quick-vibe-btn" data-vibe="cozy minimalist">🕯️ Cozy Minimal</button>
+                                <button class="quick-vibe-btn" data-vibe="vibrant tropical">🌺 Vibrant Tropical</button>
+                                <button class="quick-vibe-btn" data-vibe="dark academic">📚 Dark Academic</button>
+                                <button class="quick-vibe-btn" data-vibe="retro 80s neon">📼 Retro 80s</button>
+                                <button class="quick-vibe-btn" data-vibe="ethereal fantasy">✨ Ethereal Fantasy</button>
+                            </div>
+                        </div>
+                        
+                        <div class="mood-options">
+                            <select id="moodStyle" class="mood-select">
+                                <option value="pinterest">📌 Pinterest Style</option>
+                                <option value="magazine">📖 Magazine Layout</option>
+                                <option value="collage">✂️ Artistic Collage</option>
+                                <option value="grid">⚡ Clean Grid</option>
+                                <option value="organic">🌿 Organic Flow</option>
+                            </select>
+                            <select id="colorPalette" class="mood-select">
+                                <option value="auto">🎨 Auto-detect Colors</option>
+                                <option value="warm">🔥 Warm Tones</option>
+                                <option value="cool">❄️ Cool Tones</option>
+                                <option value="monochrome">⚫ Monochrome</option>
+                                <option value="vibrant">🌈 Vibrant Mix</option>
+                                <option value="pastel">🦄 Soft Pastels</option>
+                            </select>
+                        </div>
+                        
+                        <button id="generateMoodBoard" class="generate-mood-btn">
+                            <span class="btn-text">🎨 Create Mood Board</span>
+                            <span class="btn-loading">Curating Vibes...</span>
+                        </button>
+                    </div>
+                    
+                    <div class="mood-output" id="moodOutput">
+                        <!-- Mood board will be rendered here -->
+                    </div>
+                </div>
+                
+                <div class="tool-content" id="shiny-drop-tool">
+                    <div class="tool-header">
+                        <div class="tool-title-section">
+                            <h3>Shiny Drop 🎁</h3>
+                            <p>Daily micro-delights — each visit brings a new mini-game, quote, or visual surprise</p>
+                        </div>
+                        <button class="full-page-btn" onclick="openFullPage('shiny-drop')">📖 Full Page</button>
+                    </div>
+                    
+                    <div class="drop-container">
+                        <div class="daily-drop" id="dailyDrop">
+                            <div class="drop-countdown">
+                                <div class="drop-timer" id="dropTimer">
+                                    Next drop in: <span id="timeRemaining">--:--:--</span>
+                                </div>
+                                <div class="drop-streak">
+                                    🔥 <span id="streakCount">0</span> day streak
+                                </div>
+                            </div>
+                            
+                            <div class="drop-content" id="dropContent">
+                                <div class="drop-loading">
+                                    <div class="drop-spinner">✨</div>
+                                    <p>Preparing your daily shine...</p>
+                                </div>
+                            </div>
+                            
+                            <div class="drop-actions">
+                                <button id="claimDrop" class="claim-drop-btn" disabled>
+                                    <span class="btn-text">🎁 Claim Today's Drop</span>
+                                    <span class="btn-claimed">✅ Claimed!</span>
+                                </button>
+                                <button id="shareDrop" class="share-drop-btn" style="display: none;">
+                                    📤 Share This Drop
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="drop-history">
+                            <h4>Recent Drops</h4>
+                            <div class="drop-history-grid" id="dropHistoryGrid">
+                                <!-- Recent drops will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-content" id="landing-analyzer-tool">
+                    <div class="tool-header">
+                        <div class="tool-title-section">
+                            <h3>Landing Page Analyzer 🔍</h3>
+                            <p>Comprehensive analysis and AI-powered improvements for your website</p>
+                        </div>
+                        <button class="full-page-btn" onclick="openFullPage('landing-analyzer')">📖 Full Page</button>
+                    </div>
+                    
+                    <div class="analyzer-embed">
+                        <div class="input-container">
+                            <input 
+                                type="url" 
+                                id="miniUrlInput" 
+                                placeholder="Enter website URL (e.g., https://example.com)"
+                                class="url-input"
+                            >
+                            <button id="miniAnalyzeBtn" class="analyze-btn">
+                                <span class="btn-text">Analyze</span>
+                                <span class="btn-loading">Analyzing...</span>
+                            </button>
+                        </div>
+                        <p style="text-align: center; color: #9ca3af; margin-top: 1rem; font-size: 0.875rem;">
+                            This is a preview. Click "Full Page" for the complete analysis experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Panel Toggle -->
+        <div class="tools-toggle" id="toolsToggle">
+            <span class="toggle-icon">🔧</span>
+            <span class="toggle-text">Other Shiny Tools</span>
+        </div>
+
+    </div>
+
+    <script src="analyzer.js"></script>
+    <script src="report.js"></script>
+    <script src="data-chart-tool.js"></script>
+    <script src="kpi-dashboard-tool.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

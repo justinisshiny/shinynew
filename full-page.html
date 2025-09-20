@@ -1,0 +1,746 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiny Tools - Full Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .full-page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-page-header {
+            background: #1f2937;
+            border-bottom: 1px solid #374151;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .full-page-nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .back-btn {
+            background: #374151;
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+        }
+
+        .full-page-main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .full-page-tool {
+            background: #1f2937;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #374151;
+        }
+
+        .tools-panel {
+            position: fixed !important;
+        }
+
+        .tools-toggle {
+            bottom: 2rem;
+            right: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .full-page-main {
+                padding: 1rem;
+            }
+
+            .full-page-tool {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="full-page-container">
+        <header class="full-page-header">
+            <nav class="full-page-nav">
+                <a href="index.html" class="brand-link">
+                    <h1 class="brand-title">Shiny.New Tools</h1>
+                </a>
+                <a href="index.html" class="back-btn">← Back to Main</a>
+            </nav>
+        </header>
+
+        <main class="full-page-main">
+            <div class="full-page-tool" id="fullPageTool">
+                <!-- Tool content will be loaded here -->
+            </div>
+        </main>
+
+        <!-- Other Shiny Tools Panel -->
+        <div class="tools-panel" id="toolsPanel">
+            <div class="tools-header">
+                <div class="tools-title">
+                    <span class="tools-icon">✨</span>
+                    Other Shiny Tools
+                </div>
+                <div class="tools-controls">
+                    <button class="tools-minimize" id="toolsMinimize">−</button>
+                    <button class="tools-close" id="toolsClose">×</button>
+                </div>
+            </div>
+
+            <div class="tools-nav" id="toolsNav">
+                <!-- Tool tabs will be dynamically generated -->
+            </div>
+
+            <div class="tools-content" id="toolsContent">
+                <!-- Tool previews will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Tools Panel Toggle -->
+        <div class="tools-toggle" id="toolsToggle">
+            <span class="toggle-icon">🔧</span>
+            <span class="toggle-text">Other Tools</span>
+        </div>
+    </div>
+
+    <script src="analyzer.js"></script>
+    <script src="report.js"></script>
+    <script src="data-chart-tool.js"></script>
+    <script src="kpi-dashboard-tool.js"></script>
+    <script src="shiny-generator-tool.js"></script>
+    <script src="mood-board-tool.js"></script>
+    <script src="shiny-drop-tool.js"></script>
+    <script>
+        class FullPageApp {
+            constructor() {
+                this.tools = {
+                    'data-chart': {
+                        name: '📊 Data-to-Chart',
+                        title: 'Make Your Data Shiny! ✨',
+                        description: 'Paste CSV data or Google Sheet link → instantly get beautiful, interactive charts',
+                        class: 'DataChartTool'
+                    },
+                    'kpi-dashboard': {
+                        name: '📈 KPI Dashboard',
+                        title: 'KPI Dashboard Generator 📈',
+                        description: 'Connect to your data source → auto-builds a sleek dashboard with trending insights',
+                        class: 'KPIDashboardTool'
+                    },
+                    'shiny-generator': {
+                        name: '✨ Shiny Generator',
+                        title: 'Shiny Generator ✨',
+                        description: 'Input anything → we\'ll shine it up with playful AI transformations',
+                        class: 'ShinyGeneratorTool'
+                    },
+                    'mood-board': {
+                        name: '🎨 Mood Board',
+                        title: 'Mood Board Builder 🎨',
+                        description: 'Enter a vibe → get an instant "shiny" mood board with AI-curated visuals & colors',
+                        class: 'MoodBoardTool'
+                    },
+                    'shiny-drop': {
+                        name: '🎁 Shiny Drop',
+                        title: 'Shiny Drop 🎁',
+                        description: 'Daily micro-delights — each visit brings a new mini-game, quote, or visual surprise',
+                        class: 'ShinyDropTool'
+                    },
+                    'landing-analyzer': {
+                        name: '🔍 Landing Analyzer',
+                        title: 'Landing Page Analyzer 🔍',
+                        description: 'Comprehensive analysis and AI-powered improvements for your website',
+                        class: 'LandingPageAnalyzerApp'
+                    }
+                };
+
+                this.currentTool = null;
+                this.toolsManager = null;
+
+                this.init();
+            }
+
+            async init() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const toolName = urlParams.get('tool');
+
+                if (toolName && this.tools[toolName]) {
+                    this.currentTool = toolName;
+                    await this.loadTool(toolName, urlParams);
+                    this.setupToolsPanel();
+                } else {
+                    this.showError('Tool not found');
+                }
+            }
+
+            async loadTool(toolName, urlParams) {
+                const tool = this.tools[toolName];
+                const container = document.getElementById('fullPageTool');
+
+                // Update page title
+                document.title = `${tool.title} - Shiny Tools`;
+
+                if (toolName === 'landing-analyzer') {
+                    await this.loadLandingAnalyzer(container, urlParams);
+                } else {
+                    await this.loadOtherTool(toolName, tool, container);
+                }
+            }
+
+            async loadLandingAnalyzer(container, urlParams) {
+                container.innerHTML = `
+                    <div class="container">
+                        <header class="header" style="position: relative; background: transparent; border: none;">
+                            <div class="nav-container" style="padding: 0;">
+                                <div class="nav-brand">
+                                    <h1>Landing Page Analyzer</h1>
+                                    <p class="nav-subtitle">Comprehensive website analysis with AI-powered improvement suggestions</p>
+                                </div>
+                            </div>
+                        </header>
+
+                        <main class="main">
+                            <section class="input-section">
+                                <div class="input-container">
+                                    <input 
+                                        type="url" 
+                                        id="urlInput" 
+                                        placeholder="Enter website URL (e.g., https://example.com)"
+                                        class="url-input"
+                                        value="${urlParams.get('url') || ''}"
+                                    >
+                                    <button id="analyzeBtn" class="analyze-btn">
+                                        <span class="btn-text">Analyze Page</span>
+                                        <span class="btn-loading">Analyzing...</span>
+                                    </button>
+                                </div>
+                                <div class="validation-message" id="validationMessage"></div>
+                            </section>
+
+                            <section class="progress-section" id="progressSection">
+                                <div class="progress-container">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progressFill"></div>
+                                    </div>
+                                    <div class="progress-steps">
+                                        <div class="step" data-step="validation">URL Validation</div>
+                                        <div class="step" data-step="fetching">Fetching Content</div>
+                                        <div class="step" data-step="structural">Structural Analysis</div>
+                                        <div class="step" data-step="content">Content Extraction</div>
+                                        <div class="step" data-step="visual">Visual Analysis</div>
+                                        <div class="step" data-step="accessibility">Accessibility Audit</div>
+                                        <div class="step" data-step="semantic">AI Semantic Analysis</div>
+                                        <div class="step" data-step="complete">Report Generation</div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="results-section" id="resultsSection">
+                                <div class="report-container" id="reportContainer">
+                                    <!-- Analysis results will be populated here -->
+                                </div>
+                            </section>
+                        </main>
+                    </div>
+                `;
+
+                // Initialize the analyzer
+                new LandingPageAnalyzerApp();
+
+                // Auto-analyze if URL was provided
+                const url = urlParams.get('url');
+                if (url) {
+                    setTimeout(() => {
+                        document.getElementById('analyzeBtn').click();
+                    }, 1000);
+                }
+            }
+
+            async loadOtherTool(toolName, tool, container) {
+                // Load the tool's HTML structure
+                const toolHtml = await this.getToolHtml(toolName, tool);
+                container.innerHTML = toolHtml;
+
+                // Initialize the tool's JavaScript class
+                if (window[tool.class]) {
+                    new window[tool.class]();
+                }
+            }
+
+            async getToolHtml(toolName, tool) {
+                // Return the appropriate HTML structure for each tool
+                switch (toolName) {
+                    case 'data-chart':
+                        return this.getDataChartHtml(tool);
+                    case 'kpi-dashboard':
+                        return this.getKpiDashboardHtml(tool);
+                    case 'shiny-generator':
+                        return this.getShinyGeneratorHtml(tool);
+                    case 'mood-board':
+                        return this.getMoodBoardHtml(tool);
+                    case 'shiny-drop':
+                        return this.getShinyDropHtml(tool);
+                    default:
+                        return `<h1>${tool.title}</h1><p>${tool.description}</p>`;
+                }
+            }
+
+            getDataChartHtml(tool) {
+                return `
+                    <div class="tool-header" style="margin-bottom: 2rem;">
+                        <h1 style="font-size: 2rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${tool.title}</h1>
+                        <p style="color: #9ca3af; font-size: 1.125rem;">${tool.description}</p>
+                    </div>
+
+                    <div class="data-input-section">
+                        <div class="input-tabs">
+                            <button class="input-tab active" data-input="csv">📋 CSV Data</button>
+                            <button class="input-tab" data-input="sheets">📊 Google Sheets</button>
+                        </div>
+
+                        <div class="input-content active" id="csv-input">
+                            <textarea 
+                                id="csvData" 
+                                placeholder="Paste your CSV data here...&#10;Example:&#10;Month,Sales,Profit&#10;Jan,1000,200&#10;Feb,1200,300&#10;Mar,1500,400"
+                                class="data-textarea"
+                            ></textarea>
+                        </div>
+
+                        <div class="input-content" id="sheets-input">
+                            <input 
+                                type="url" 
+                                id="sheetsUrl" 
+                                placeholder="Paste Google Sheets share link..."
+                                class="sheets-input"
+                            >
+                            <p class="input-help">Make sure your Google Sheet is publicly viewable</p>
+                        </div>
+
+                        <div class="chart-controls">
+                            <select id="chartType" class="chart-select">
+                                <option value="auto">🤖 Auto-detect Best Chart</option>
+                                <option value="line">📈 Line Chart</option>
+                                <option value="bar">📊 Bar Chart</option>
+                                <option value="pie">🥧 Pie Chart</option>
+                                <option value="area">📈 Area Chart</option>
+                                <option value="scatter">⚡ Scatter Plot</option>
+                            </select>
+                            <button id="generateChart" class="generate-chart-btn">
+                                <span class="btn-text">Generate Chart</span>
+                                <span class="btn-loading">Generating...</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chart-output" id="chartOutput">
+                        <!-- Charts will be rendered here -->
+                    </div>
+                `;
+            }
+
+            getKpiDashboardHtml(tool) {
+                return `
+                    <div class="tool-header" style="margin-bottom: 2rem;">
+                        <h1 style="font-size: 2rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${tool.title}</h1>
+                        <p style="color: #9ca3af; font-size: 1.125rem;">${tool.description}</p>
+                    </div>
+
+                    <div class="data-source-section">
+                        <div class="source-tabs">
+                            <button class="source-tab active" data-source="sample">🎯 Sample Data</button>
+                            <button class="source-tab" data-source="csv">📋 CSV Upload</button>
+                            <button class="source-tab" data-source="api">🔗 API Connection</button>
+                        </div>
+
+                        <div class="source-content active" id="sample-source">
+                            <div class="sample-data-grid">
+                                <div class="sample-card" data-sample="sales">
+                                    <div class="sample-icon">💰</div>
+                                    <h4>Sales Dashboard</h4>
+                                    <p>Revenue, conversions, trends</p>
+                                </div>
+                                <div class="sample-card" data-sample="marketing">
+                                    <div class="sample-icon">📱</div>
+                                    <h4>Marketing Analytics</h4>
+                                    <p>Campaigns, CTR, ROI metrics</p>
+                                </div>
+                                <div class="sample-card" data-sample="ecommerce">
+                                    <div class="sample-icon">🛒</div>
+                                    <h4>E-commerce KPIs</h4>
+                                    <p>Orders, AOV, customer metrics</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="source-content" id="csv-source">
+                            <div class="upload-area" id="csvUploadArea">
+                                <div class="upload-icon">📁</div>
+                                <p>Drop your CSV file here or click to browse</p>
+                                <input type="file" id="csvFileInput" accept=".csv" hidden>
+                                <button class="upload-btn" onclick="document.getElementById('csvFileInput').click()">
+                                    Choose File
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="source-content" id="api-source">
+                            <div class="api-config">
+                                <input type="url" id="apiUrl" placeholder="API Endpoint URL" class="api-input">
+                                <select id="apiMethod" class="api-select">
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                </select>
+                                <textarea 
+                                    id="apiHeaders" 
+                                    placeholder="Headers (JSON format)&#10;{&#10;  &quot;Authorization&quot;: &quot;Bearer token&quot;&#10;}"
+                                    class="api-headers"
+                                ></textarea>
+                                <button id="testConnection" class="test-connection-btn">Test Connection</button>
+                            </div>
+                        </div>
+
+                        <button id="generateDashboard" class="generate-dashboard-btn">
+                            <span class="btn-text">Generate Dashboard</span>
+                            <span class="btn-loading">Building Dashboard...</span>
+                        </button>
+                    </div>
+
+                    <div class="dashboard-output" id="dashboardOutput">
+                        <!-- Dashboard will be rendered here -->
+                    </div>
+                `;
+            }
+
+            getShinyGeneratorHtml(tool) {
+                return `
+                    <div class="tool-header" style="margin-bottom: 2rem;">
+                        <h1 style="font-size: 2rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${tool.title}</h1>
+                        <p style="color: #9ca3af; font-size: 1.125rem;">${tool.description}</p>
+                    </div>
+
+                    <div class="generator-input-section">
+                        <div class="input-type-tabs">
+                            <button class="input-type-tab active" data-type="text">📝 Text</button>
+                            <button class="input-type-tab" data-type="image">🖼️ Image</button>
+                            <button class="input-type-tab" data-type="idea">💡 Idea</button>
+                        </div>
+
+                        <div class="generator-input-content active" id="text-input-content">
+                            <textarea 
+                                id="textToShine" 
+                                placeholder="Enter any text to make it shine...&#10;Examples:&#10;- A boring email&#10;- Product description&#10;- Social media caption"
+                                class="shine-textarea"
+                            ></textarea>
+                            <div class="shine-options">
+                                <select id="textShineStyle" class="shine-select">
+                                    <option value="professional">✨ Professional Polish</option>
+                                    <option value="creative">🎨 Creative Twist</option>
+                                    <option value="fun">🎉 Fun & Playful</option>
+                                    <option value="elegant">💎 Elegant & Refined</option>
+                                    <option value="bold">🔥 Bold & Attention-Grabbing</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="generator-input-content" id="image-input-content">
+                            <div class="image-upload-area" id="imageUploadArea">
+                                <div class="upload-icon">🖼️</div>
+                                <p>Drop an image here or click to upload</p>
+                                <input type="file" id="imageFileInput" accept="image/*" hidden>
+                                <button class="upload-btn" onclick="document.getElementById('imageFileInput').click()">
+                                    Choose Image
+                                </button>
+                            </div>
+                            <div class="shine-options">
+                                <select id="imageShineStyle" class="shine-select">
+                                    <option value="enhance">✨ AI Enhancement</option>
+                                    <option value="artistic">🎨 Artistic Style</option>
+                                    <option value="vintage">📷 Vintage Filter</option>
+                                    <option value="modern">🔮 Modern Glow</option>
+                                    <option value="fantasy">🌟 Fantasy Theme</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="generator-input-content" id="idea-input-content">
+                            <textarea 
+                                id="ideaToShine" 
+                                placeholder="Describe your idea, concept, or problem...&#10;Examples:&#10;- Business idea&#10;- Creative project&#10;- Problem to solve&#10;- Random thought"
+                                class="shine-textarea"
+                            ></textarea>
+                            <div class="shine-options">
+                                <select id="ideaShineStyle" class="shine-select">
+                                    <option value="expand">🚀 Expand & Develop</option>
+                                    <option value="innovate">💡 Add Innovation</option>
+                                    <option value="simplify">🎯 Simplify & Focus</option>
+                                    <option value="monetize">💰 Find Business Potential</option>
+                                    <option value="gamify">🎮 Make It Fun</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="generateShine" class="generate-shine-btn">
+                            <span class="btn-text">✨ Make It Shine!</span>
+                            <span class="btn-loading">Polishing...</span>
+                        </button>
+                    </div>
+
+                    <div class="shine-output" id="shineOutput">
+                        <!-- Shined content will be rendered here -->
+                    </div>
+                `;
+            }
+
+            getMoodBoardHtml(tool) {
+                return `
+                    <div class="tool-header" style="margin-bottom: 2rem;">
+                        <h1 style="font-size: 2rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${tool.title}</h1>
+                        <p style="color: #9ca3af; font-size: 1.125rem;">${tool.description}</p>
+                    </div>
+
+                    <div class="mood-input-section">
+                        <div class="vibe-input-container">
+                            <input 
+                                type="text" 
+                                id="vibeInput" 
+                                placeholder="Describe your vibe... (e.g., 'cozy autumn coffee shop', 'futuristic neon cyberpunk', 'minimal zen garden')"
+                                class="vibe-input"
+                            >
+                            <div class="quick-vibes">
+                                <span class="quick-vibe-label">Quick vibes:</span>
+                                <button class="quick-vibe-btn" data-vibe="cozy minimalist">🕯️ Cozy Minimal</button>
+                                <button class="quick-vibe-btn" data-vibe="vibrant tropical">🌺 Vibrant Tropical</button>
+                                <button class="quick-vibe-btn" data-vibe="dark academic">📚 Dark Academic</button>
+                                <button class="quick-vibe-btn" data-vibe="retro 80s neon">📼 Retro 80s</button>
+                                <button class="quick-vibe-btn" data-vibe="ethereal fantasy">✨ Ethereal Fantasy</button>
+                            </div>
+                        </div>
+
+                        <div class="mood-options">
+                            <select id="moodStyle" class="mood-select">
+                                <option value="pinterest">📌 Pinterest Style</option>
+                                <option value="magazine">📖 Magazine Layout</option>
+                                <option value="collage">✂️ Artistic Collage</option>
+                                <option value="grid">⚡ Clean Grid</option>
+                                <option value="organic">🌿 Organic Flow</option>
+                            </select>
+                            <select id="colorPalette" class="mood-select">
+                                <option value="auto">🎨 Auto-detect Colors</option>
+                                <option value="warm">🔥 Warm Tones</option>
+                                <option value="cool">❄️ Cool Tones</option>
+                                <option value="monochrome">⚫ Monochrome</option>
+                                <option value="vibrant">🌈 Vibrant Mix</option>
+                                <option value="pastel">🦄 Soft Pastels</option>
+                            </select>
+                        </div>
+
+                        <button id="generateMoodBoard" class="generate-mood-btn">
+                            <span class="btn-text">🎨 Create Mood Board</span>
+                            <span class="btn-loading">Curating Vibes...</span>
+                        </button>
+                    </div>
+
+                    <div class="mood-output" id="moodOutput">
+                        <!-- Mood board will be rendered here -->
+                    </div>
+                `;
+            }
+
+            getShinyDropHtml(tool) {
+                return `
+                    <div class="tool-header" style="margin-bottom: 2rem;">
+                        <h1 style="font-size: 2rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${tool.title}</h1>
+                        <p style="color: #9ca3af; font-size: 1.125rem;">${tool.description}</p>
+                    </div>
+
+                    <div class="drop-container">
+                        <div class="daily-drop" id="dailyDrop">
+                            <div class="drop-countdown">
+                                <div class="drop-timer" id="dropTimer">
+                                    Next drop in: <span id="timeRemaining">--:--:--</span>
+                                </div>
+                                <div class="drop-streak">
+                                    🔥 <span id="streakCount">0</span> day streak
+                                </div>
+                            </div>
+
+                            <div class="drop-content" id="dropContent">
+                                <div class="drop-loading">
+                                    <div class="drop-spinner">✨</div>
+                                    <p>Preparing your daily shine...</p>
+                                </div>
+                            </div>
+
+                            <div class="drop-actions">
+                                <button id="claimDrop" class="claim-drop-btn" disabled>
+                                    <span class="btn-text">🎁 Claim Today's Drop</span>
+                                    <span class="btn-claimed">✅ Claimed!</span>
+                                </button>
+                                <button id="shareDrop" class="share-drop-btn" style="display: none;">
+                                    📤 Share This Drop
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="drop-history">
+                            <h4>Recent Drops</h4>
+                            <div class="drop-history-grid" id="dropHistoryGrid">
+                                <!-- Recent drops will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            setupToolsPanel() {
+                const toolsNav = document.getElementById('toolsNav');
+                const toolsContent = document.getElementById('toolsContent');
+
+                // Generate tabs for all tools except the current one
+                const otherTools = Object.keys(this.tools).filter(key => key !== this.currentTool);
+
+                toolsNav.innerHTML = otherTools.map((key, index) => 
+                    `<button class="tool-tab ${index === 0 ? 'active' : ''}" data-tool="${key}">${this.tools[key].name}</button>`
+                ).join('');
+
+                // Generate preview content for other tools
+                toolsContent.innerHTML = otherTools.map((key, index) => 
+                    `<div class="tool-content ${index === 0 ? 'active' : ''}" id="${key}-preview">
+                        <div class="tool-preview">
+                            <h3>${this.tools[key].title}</h3>
+                            <p>${this.tools[key].description}</p>
+                            <button class="preview-launch-btn" onclick="window.open('full-page.html?tool=${key}', '_blank')">
+                                🚀 Launch ${this.tools[key].name}
+                            </button>
+                        </div>
+                    </div>`
+                ).join('');
+
+                // Initialize tools manager
+                this.toolsManager = new ToolsManager();
+
+                // Add custom tab switching for previews
+                document.querySelectorAll('.tool-tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+                        document.querySelectorAll('.tool-content').forEach(c => c.classList.remove('active'));
+
+                        tab.classList.add('active');
+                        const toolKey = tab.dataset.tool;
+                        document.getElementById(toolKey + '-preview').classList.add('active');
+                    });
+                });
+            }
+
+            showError(message) {
+                document.getElementById('fullPageTool').innerHTML = `
+                    <div style="text-align: center; padding: 4rem; color: #f87171;">
+                        <h1 style="color: #f87171; margin-bottom: 1rem;">Error</h1>
+                        <p>${message}</p>
+                        <a href="index.html" class="back-btn" style="margin-top: 2rem; display: inline-block;">
+                            ← Back to Main
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        class ToolsManager {
+            constructor() {
+                this.initializeElements();
+                this.bindEvents();
+                this.isMinimized = false;
+            }
+
+            initializeElements() {
+                this.toolsPanel = document.getElementById('toolsPanel');
+                this.toolsToggle = document.getElementById('toolsToggle');
+                this.toolsMinimize = document.getElementById('toolsMinimize');
+                this.toolsClose = document.getElementById('toolsClose');
+            }
+
+            bindEvents() {
+                this.toolsToggle.addEventListener('click', () => this.openPanel());
+                this.toolsMinimize.addEventListener('click', () => this.toggleMinimize());
+                this.toolsClose.addEventListener('click', () => this.closePanel());
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.toolsPanel.classList.contains('active')) {
+                        this.closePanel();
+                    }
+                });
+            }
+
+            openPanel() {
+                this.toolsPanel.classList.add('active');
+                this.toolsToggle.classList.add('hidden');
+                this.isMinimized = false;
+            }
+
+            closePanel() {
+                this.toolsPanel.classList.remove('active', 'minimized');
+                this.toolsToggle.classList.remove('hidden');
+                this.isMinimized = false;
+            }
+
+            toggleMinimize() {
+                this.isMinimized = !this.isMinimized;
+
+                if (this.isMinimized) {
+                    this.toolsPanel.classList.add('minimized');
+                    this.toolsMinimize.textContent = '+';
+                } else {
+                    this.toolsPanel.classList.remove('minimized');
+                    this.toolsMinimize.textContent = '−';
+                }
+            }
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            new FullPageApp();
+        });
+    </script>
+</body>
+</html>
